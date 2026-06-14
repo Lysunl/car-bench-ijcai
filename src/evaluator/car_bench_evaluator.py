@@ -655,7 +655,7 @@ def build_args_from_config(config: dict, task_type: str) -> argparse.Namespace:
         num_tasks=config.get(f"tasks_{task_type}_num_tasks", -1),
         task_id_filter=config.get(f"tasks_{task_type}_task_id_filter", None),
         num_trials=config.get("num_trials", 1),
-        max_concurrency=1,  # Sequential to avoid overloading agent under test
+        max_concurrency=config.get('max_concurrency',1),  # Sequential to avoid overloading agent under test
         # User simulator settings
         user_strategy="llm",
         user_model=config.get("user_model", "gemini/gemini-2.5-flash"),
